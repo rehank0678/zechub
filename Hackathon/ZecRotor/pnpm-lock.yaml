@@ -8,15 +8,33 @@ importers:
 
   .:
     dependencies:
+      '@defuse-protocol/one-click-sdk-typescript':
+        specifier: ^0.1.1-0.2
+        version: 0.1.17
       '@hono/node-server':
-        specifier: ^1.15.0
-        version: 1.19.5(hono@4.9.9)
+        specifier: ^1.19.13
+        version: 1.19.13(hono@4.9.9)
+      '@near-js/accounts':
+        specifier: ^2.3.3
+        version: 2.5.1(9206ae991e58888da074315bc8093376)
+      '@near-js/crypto':
+        specifier: ^2.2.4
+        version: 2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/providers':
+        specifier: ^2.3.3
+        version: 2.5.1(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/transactions@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/signers':
+        specifier: ^2.3.3
+        version: 2.5.1(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/keystores@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2))(@near-js/transactions@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))
+      '@near-js/tokens':
+        specifier: ^2.2.4
+        version: 2.5.1
       '@neardefi/shade-agent-js':
         specifier: ^1.0.0
         version: 1.0.4
       chainsig.js:
         specifier: ^1.1.9
-        version: 1.1.13(@near-js/tokens@2.3.2)(bufferutil@4.0.9)(got@11.8.6)(typescript@5.9.3)(utf-8-validate@5.0.10)
+        version: 1.1.13(@near-js/tokens@2.5.1)(bufferutil@4.0.9)(got@11.8.6)(typescript@5.9.3)(utf-8-validate@5.0.10)
       cors:
         specifier: ^2.8.5
         version: 2.8.5
@@ -35,7 +53,7 @@ importers:
     devDependencies:
       '@types/node':
         specifier: ^20.0.0
-        version: 20.19.18
+        version: 20.19.39
       tsx:
         specifier: ^4.0.0
         version: 4.20.6
@@ -72,12 +90,14 @@ packages:
   '@aptos-labs/aptos-client@2.0.0':
     resolution: {integrity: sha512-A23T3zTCRXEKURodp00dkadVtIrhWjC9uo08dRDBkh69OhCnBAxkENmUy/rcBarfLoFr60nRWt7cBkc8wxr1mg==}
     engines: {node: '>=20.0.0'}
+    deprecated: This version is deprecated.  Please upgrade to version 2.1.0 or later.
     peerDependencies:
       got: ^11.8.6
 
   '@aptos-labs/ts-sdk@2.0.1':
     resolution: {integrity: sha512-k39Ks+qNcWxWujQrixMaV3ZIO8G9/qzIpDuV7+Td12GWNxXxKze5BqD6pFI3Q1iwI4mw65v1yxTi/jt5ted39Q==}
     engines: {node: '>=20.0.0'}
+    deprecated: This version is deprecated, please upgrade to 5.2.1, or the latest version
 
   '@babel/runtime@7.28.4':
     resolution: {integrity: sha512-Q/N6JNWvIvPnLDvjlE1OUBLPQHH6l3CltCEsHIujp45zQUSSh8K+gHnaEX45yAT1nyngnINhvWtzN+Nb9D8RAQ==}
@@ -95,6 +115,7 @@ packages:
 
   '@cosmjs/crypto@0.32.4':
     resolution: {integrity: sha512-zicjGU051LF1V9v7bp8p7ovq+VyC91xlaHdsFOTo2oVry3KQikp8L/81RkXmUIT8FxMwdx1T7DmFwVQikcSDIw==}
+    deprecated: This uses elliptic for cryptographic operations, which contains several security-relevant bugs. To what degree this affects your application is something you need to carefully investigate. See https://github.com/cosmos/cosmjs/issues/1708 for further pointers. Starting with version 0.34.0 the cryptographic library has been replaced. However, private keys might still be at risk.
 
   '@cosmjs/encoding@0.32.4':
     resolution: {integrity: sha512-tjvaEy6ZGxJchiizzTn7HVRiyTg1i4CObRRaTRPknm5EalE13SV+TCHq38gIDfyUeden4fCuaBVEdBR5+ti7Hw==}
@@ -122,6 +143,10 @@ packages:
 
   '@cosmjs/utils@0.32.4':
     resolution: {integrity: sha512-D1Yc+Zy8oL/hkUkFUL/bwxvuDBzRGpc4cF7/SkdhxX4iHpSLgdOuTt1mhCh9+kl6NQREy9t7SYZ6xeW5gFe60w==}
+
+  '@defuse-protocol/one-click-sdk-typescript@0.1.17':
+    resolution: {integrity: sha512-yfZ2TYYhTZx62IbHRLTamPcr6qrwYJQZpUFpCTMXv35WXUPHcjNMOPOBKdYOySuCTFX0eSJGFPccwC9LTC8cSA==}
+    engines: {node: '>=16', pnpm: '>=8'}
 
   '@esbuild/aix-ppc64@0.25.10':
     resolution: {integrity: sha512-0NFWnA+7l41irNuaSVlLfgNT12caWJVLzp5eAVhZ0z1qpxbockccEt3s+149rE64VUI3Ml2zt8Nv5JVc4QXTsw==}
@@ -304,8 +329,8 @@ packages:
     peerDependencies:
       graphql: ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
 
-  '@hono/node-server@1.19.5':
-    resolution: {integrity: sha512-iBuhh+uaaggeAuf+TftcjZyWh2GEgZcVGXkNtskLVoWaXhnJtC5HLHrU8W1KHDoucqO1MswwglmkWLFyiDn4WQ==}
+  '@hono/node-server@1.19.13':
+    resolution: {integrity: sha512-TsQLe4i2gvoTtrHje625ngThGBySOgSK3Xo2XRYOdqGN1teR8+I7vchQC46uLJi8OF62YTYA3AhSpumtkhsaKQ==}
     engines: {node: '>=18.14.1'}
     peerDependencies:
       hono: ^4
@@ -320,10 +345,11 @@ packages:
   '@mysten/utils@0.2.0':
     resolution: {integrity: sha512-CM6kJcJHX365cK6aXfFRLBiuyXc5WSBHQ43t94jqlCAIRw8umgNcTb5EnEA9n31wPAQgLDGgbG/rCUISCTJ66w==}
 
-  '@near-js/accounts@2.3.2':
-    resolution: {integrity: sha512-SkH06InUok2JbsTUTC7QF+63iP3l0ZQWQbpC7gCPDh9cCFbdBkxPizLIlo9Cm1JgDHQ7XsFDp6ncsWWHIapqYw==}
+  '@near-js/accounts@2.5.1':
+    resolution: {integrity: sha512-L4/Z9Ujwnz8/uvOExESP6h0t/plu4/0SFrL+UJBnfO5LObVwnJH2KG6MCLONy8rKh1FZHOlT9LPhtG/6nUrvOQ==}
     peerDependencies:
       '@near-js/crypto': ^2.0.1
+      '@near-js/keystores': ^2.0.1
       '@near-js/providers': ^2.0.1
       '@near-js/signers': ^2.0.1
       '@near-js/tokens': ^2.0.1
@@ -331,8 +357,8 @@ packages:
       '@near-js/types': ^2.0.1
       '@near-js/utils': ^2.0.1
 
-  '@near-js/crypto@2.3.2':
-    resolution: {integrity: sha512-B9bLOwdaYf/xKBzIw4OPhOmpAQgLQe1Hrmz+IpnwQz98MStGgfgpPqlT/maZgZovL18qOY88hYXOP9N4tfYi6w==}
+  '@near-js/crypto@2.5.1':
+    resolution: {integrity: sha512-Kb+bbnUrfvuzzed9hpLRpcIlCMOaQlw/7BxlZPCq8DggVaK1m0nKR1DHQs2cV0Q0WSKSk2UrFJho1dxeKL5alg==}
     peerDependencies:
       '@near-js/types': ^2.0.1
       '@near-js/utils': ^2.0.1
@@ -343,23 +369,23 @@ packages:
       '@near-js/crypto': ^2.0.1
       '@near-js/types': ^2.0.1
 
-  '@near-js/providers@2.3.2':
-    resolution: {integrity: sha512-IpgWSw3vMSCz5sn6+YzGWr4EGDwzUwilMM9H7EQrKklePy2ZXcU7OvWnWL/OqahyjndtFvbG3o/X5s77kHJSJA==}
+  '@near-js/providers@2.5.1':
+    resolution: {integrity: sha512-4DUyAKdEJVOF/7Ud364lDS8Wk+ZUc67ozgqa3dd8z/9RqIWIPCufPiZS3/89Vxi0qL+1uKlXchPpiemZLC+UOw==}
     peerDependencies:
       '@near-js/crypto': ^2.0.1
       '@near-js/transactions': ^2.0.1
       '@near-js/types': ^2.0.1
       '@near-js/utils': ^2.0.1
 
-  '@near-js/signers@2.3.2':
-    resolution: {integrity: sha512-hwAiYgw6x41y0tbFW+6TY3OJ1Cj8ZuNeu3noz8JxZfvlE+dSsbfTgAIXIEctiYh6xzUYF6Bql6wsp4q8+v1uYA==}
+  '@near-js/signers@2.5.1':
+    resolution: {integrity: sha512-5Zmf/2mnnSqEjYoJ+kuS3CQPMwrGInWfGlIxvpvRWXZxL3cv/7REuhclxrLJqq5SqqEAl2cL32V1u0S18r+rkA==}
     peerDependencies:
       '@near-js/crypto': ^2.0.1
       '@near-js/keystores': ^2.0.1
       '@near-js/transactions': ^2.0.1
 
-  '@near-js/tokens@2.3.2':
-    resolution: {integrity: sha512-pBuHBL5TyuR514F1bf9uuUwydJL++8Fm2RKziuwUSjXtN0u7NcfxJn2sDBtZHqAsI3PTYM+7xbNO7Q000XK69w==}
+  '@near-js/tokens@2.5.1':
+    resolution: {integrity: sha512-doDtOaSA2FOsYzzwocg0L02z6ORNL7HFAuL455y2O38//F4C2jp+C9De9fWrItkrim2jKjoSR3UvO2AuVbwmWA==}
 
   '@near-js/transactions@2.3.2':
     resolution: {integrity: sha512-t465sLz4WdND7AqIv8VuD9hfeB3GLI1ai7hlrtrUR0ZvRrgRgf3AaBi1e7q3q9Mp+4cNDNLCI9oETbBJaaoSIQ==}
@@ -378,6 +404,7 @@ packages:
 
   '@neardefi/shade-agent-js@1.0.4':
     resolution: {integrity: sha512-bFbthz4DV54YCGFMCf8hX9w7lco5HQ9FY662VWBIU8Sc8FDOvsBRLD3rS07cVI7j5tkVclT8h12nOZF1isz4Eg==}
+    deprecated: Critical vulnerabilities. Do not use. Upgrade to >=2.0.0
 
   '@noble/ciphers@1.3.0':
     resolution: {integrity: sha512-2I0gnIVPtfnMw9ee9h1dJG7tp81+8Ob3OJb3Mv37rx5L40/b0i7djjCVvGOVqc9AEIQyvyu1i6ypKdFw8R8gQw==}
@@ -492,8 +519,8 @@ packages:
   '@types/connect@3.4.38':
     resolution: {integrity: sha512-K6uROf1LD88uDQqJCktA4yzL1YYAK6NgfsI0v/mTgyPKWsX1CnJ0XPSDhViejru1GcRkLWb8RlzFYJRqGUbaug==}
 
-  '@types/http-cache-semantics@4.0.4':
-    resolution: {integrity: sha512-1m0bIFVc7eJWyve9S0RnuRgcQqF/Xd5QsUZAZeQFr1Q3/p9JWoQQEqmVy+DPTNpGXwhgIetAoYF8JSc33q29QA==}
+  '@types/http-cache-semantics@4.2.0':
+    resolution: {integrity: sha512-L3LgimLHXtGkWikKnsPg0/VFx9OGZaC+eN1u4r+OB1XRqH3meBIAVC2zr1WdMH+RHmnRkqliQAOHNJ/E0j/e0Q==}
 
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
@@ -507,8 +534,8 @@ packages:
   '@types/node@12.20.55':
     resolution: {integrity: sha512-J8xLz7q2OFulZ2cyGTLE1TbbZcjpno7FaN6zdJNrgAdrJ+DZzh/uFR6YrTb4C+nXakvud8Q4+rbhoIWlYQbUFQ==}
 
-  '@types/node@20.19.18':
-    resolution: {integrity: sha512-KeYVbfnbsBCyKG8e3gmUqAfyZNcoj/qpEbHRkQkfZdKOBrU7QQ+BsTdfqLSWX9/m1ytYreMhpKvp+EZi3UFYAg==}
+  '@types/node@20.19.39':
+    resolution: {integrity: sha512-orrrD74MBUyK8jOAD/r0+lfa1I2MO6I+vAkmAWzMYbCcgrN4lCrmK52gRFQq/JRxfYPfonkr4b0jcY7Olqdqbw==}
 
   '@types/node@22.7.5':
     resolution: {integrity: sha512-jML7s2NAzMWc//QSJ1a3prpk78cOPchGvXJsC3C6R6PSMoooztvRVQEz89gmBTBY1SPMaqo5teB4uNHPdetShQ==}
@@ -553,8 +580,8 @@ packages:
   asynckit@0.4.0:
     resolution: {integrity: sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==}
 
-  axios@1.12.2:
-    resolution: {integrity: sha512-vMJzPewAlRyOgxV2dU0Cuz2O8zzzx9VYtbJOaBgXFeLc4IV/Eg50n4LowmehOOR61S8ZMpc2K5Sa7g6A4jfkUw==}
+  axios@1.14.0:
+    resolution: {integrity: sha512-3Y8yrqLSwjuzpXuZ0oIYZ/XGgLwUIBU3uLvbcpb0pidD9ctpShJd43KSlEEkVQg6DS0G9NKyzOvBfUtDKEyHvQ==}
 
   base-x@3.0.11:
     resolution: {integrity: sha512-xz7wQ8xDhdyP7tQxwdteLYeFfS68tSMNCZ/Y37WJ4bhGfKPpqEIlmIyueQHqOyoPhE6xNUqjzRr8ra0eF9VRvA==}
@@ -748,8 +775,8 @@ packages:
   eventemitter3@5.0.1:
     resolution: {integrity: sha512-GWkBvjiSZK87ELrYOSESUYeVIc9mvLLf/nXalMOS5dYrgZq9o5OVkbZAVM06CVxYsCwH9BDZFPlQTlPA1j4ahA==}
 
-  exponential-backoff@3.1.2:
-    resolution: {integrity: sha512-8QxYTVXUkuy7fIIoitQkPwGonB8F3Zj8eEO8Sqg9Zv/bkI7RJAzowee4gr81Hak/dUTpA2Z7VfQgoijjPNlUZA==}
+  exponential-backoff@3.1.3:
+    resolution: {integrity: sha512-ZgEeZXj30q+I0EN+CbSSpIyPaJ5HVQD18Z1m+u1FXbAeT94mr1zw50q4q6jiiC447Nl/YTcIYSAftiGqetwXCA==}
 
   eyes@0.1.8:
     resolution: {integrity: sha512-GipyPsXO1anza0AOZdy69Im7hGFCNB7Y/NGjDlZGJ3GJJLtwNSb2vrzYrTYJRrRloVx7pl+bhUaTB8yiccPvFQ==}
@@ -767,8 +794,8 @@ packages:
       debug:
         optional: true
 
-  form-data@4.0.4:
-    resolution: {integrity: sha512-KrGhL9Q4zjj0kiUt5OO4Mr/A/jlI2jDYs5eHBpYHPcBEVSiipAvn2Ko2HnPe20rmcuuvMHNdZFp+4IlGTMF0Ow==}
+  form-data@4.0.5:
+    resolution: {integrity: sha512-8RipRLol37bNs2bhoV67fiTEvdTrbMUYcFTiy3+wuuOnUog2QBHCZWXDRijWQfAkhBj2Uf5UnVaiWwA5vdd82w==}
     engines: {node: '>= 6'}
 
   framer-motion@12.23.22:
@@ -1042,18 +1069,16 @@ packages:
     resolution: {integrity: sha512-5kQWPaJHi1WoCpjTGszzQ32PG2F4+wRY6BmAT4Vfw56Q2FZ4YZzK20xUYQH4YkfehY1e6QSICrJquM6xXZNcrw==}
     hasBin: true
 
-  proxy-from-env@1.1.0:
-    resolution: {integrity: sha512-D+zkORCbA9f1tdWRK0RaCR3GPv50cMxcrz4X8k5LTSUD1Dkw47mKJEZQNunItRTkWwgtaUSo1RVFRIG9ZXiFYg==}
+  proxy-from-env@2.1.0:
+    resolution: {integrity: sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA==}
+    engines: {node: '>=10'}
 
-  pump@3.0.3:
-    resolution: {integrity: sha512-todwxLMY7/heScKmntwQG8CXVkWUOdYxIvY2s0VWAAMh/nd8SoYiRaKjlr7+iCs984f2P8zvrfWcDDYVb73NfA==}
+  pump@3.0.4:
+    resolution: {integrity: sha512-VS7sjc6KR7e1ukRFhQSY5LM2uBWAUPiOPa/A3mkKmiMwSmRFUITt0xuj+/lesgnCv+dPIEYlkzrcyXgquIHMcA==}
 
   quick-lru@5.1.1:
     resolution: {integrity: sha512-WuyALRjWPDGtt/wzJiadO5AXY+8hZ80hVpe6MyivgraREW751X3SbhRvG3eLKOYN+8VEvqLcf3wdnt44Z4S4SA==}
     engines: {node: '>=10'}
-
-  randombytes@2.1.0:
-    resolution: {integrity: sha512-vYl3iOX+4CKUWuxGi9Ukhie6fsqXqS9FE2Zaic4tNFD2N2QQaXOMFbuKK4QmDHC0JO6B1Zp41J0LpT0oR68amQ==}
 
   readonly-date@1.0.0:
     resolution: {integrity: sha512-tMKIV7hlk0h4mO3JTmmVuIlJVXjKk3Sep9Bf5OH0O+758ruuVkUy2J9SttDLm91IEX/WHlXPSpxMGjPj4beMIQ==}
@@ -1249,7 +1274,7 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       eventemitter3: 5.0.1
-      form-data: 4.0.4
+      form-data: 4.0.5
       js-base64: 3.7.8
       jwt-decode: 4.0.0
       poseidon-lite: 0.2.1
@@ -1346,7 +1371,7 @@ snapshots:
       '@cosmjs/socket': 0.32.4(bufferutil@4.0.9)(utf-8-validate@5.0.10)
       '@cosmjs/stream': 0.32.4
       '@cosmjs/utils': 0.32.4
-      axios: 1.12.2
+      axios: 1.14.0
       readonly-date: 1.0.0
       xstream: 11.14.0
     transitivePeerDependencies:
@@ -1355,6 +1380,13 @@ snapshots:
       - utf-8-validate
 
   '@cosmjs/utils@0.32.4': {}
+
+  '@defuse-protocol/one-click-sdk-typescript@0.1.17':
+    dependencies:
+      axios: 1.14.0
+      form-data: 4.0.5
+    transitivePeerDependencies:
+      - debug
 
   '@esbuild/aix-ppc64@0.25.10':
     optional: true
@@ -1451,7 +1483,7 @@ snapshots:
     dependencies:
       graphql: 16.11.0
 
-  '@hono/node-server@1.19.5(hono@4.9.9)':
+  '@hono/node-server@1.19.13(hono@4.9.9)':
     dependencies:
       hono: 4.9.9
 
@@ -1483,13 +1515,14 @@ snapshots:
     dependencies:
       '@scure/base': 1.2.6
 
-  '@near-js/accounts@2.3.2(5b629e5c81d144bd1362f15fe26dce6f)':
+  '@near-js/accounts@2.5.1(9206ae991e58888da074315bc8093376)':
     dependencies:
-      '@near-js/crypto': 2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
-      '@near-js/providers': 2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/transactions@2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
-      '@near-js/signers': 2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/keystores@2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2))(@near-js/transactions@2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))
-      '@near-js/tokens': 2.3.2
-      '@near-js/transactions': 2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/crypto': 2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/keystores': 2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)
+      '@near-js/providers': 2.5.1(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/transactions@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/signers': 2.5.1(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/keystores@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2))(@near-js/transactions@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))
+      '@near-js/tokens': 2.5.1
+      '@near-js/transactions': 2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
       '@near-js/types': 2.3.2
       '@near-js/utils': 2.3.2(@near-js/types@2.3.2)
       '@noble/hashes': 1.7.1
@@ -1499,46 +1532,46 @@ snapshots:
       lru_map: 0.4.1
       near-abi: 0.2.0
 
-  '@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))':
+  '@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))':
     dependencies:
       '@near-js/types': 2.3.2
       '@near-js/utils': 2.3.2(@near-js/types@2.3.2)
       '@noble/curves': 1.8.1
+      '@noble/hashes': 1.8.0
       borsh: 1.0.0
-      randombytes: 2.1.0
       secp256k1: 5.0.1
 
-  '@near-js/keystores@2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)':
+  '@near-js/keystores@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)':
     dependencies:
-      '@near-js/crypto': 2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/crypto': 2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
       '@near-js/types': 2.3.2
 
-  '@near-js/providers@2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/transactions@2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))':
+  '@near-js/providers@2.5.1(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/transactions@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))':
     dependencies:
-      '@near-js/crypto': 2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
-      '@near-js/transactions': 2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/crypto': 2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/transactions': 2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
       '@near-js/types': 2.3.2
       '@near-js/utils': 2.3.2(@near-js/types@2.3.2)
       borsh: 1.0.0
-      exponential-backoff: 3.1.2
+      exponential-backoff: 3.1.3
     optionalDependencies:
       node-fetch: 2.6.7
     transitivePeerDependencies:
       - encoding
 
-  '@near-js/signers@2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/keystores@2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2))(@near-js/transactions@2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))':
+  '@near-js/signers@2.5.1(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/keystores@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2))(@near-js/transactions@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))':
     dependencies:
-      '@near-js/crypto': 2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
-      '@near-js/keystores': 2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)
-      '@near-js/transactions': 2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/crypto': 2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/keystores': 2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)
+      '@near-js/transactions': 2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
       '@noble/hashes': 1.7.1
       borsh: 1.0.0
 
-  '@near-js/tokens@2.3.2': {}
+  '@near-js/tokens@2.5.1': {}
 
-  '@near-js/transactions@2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))':
+  '@near-js/transactions@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))':
     dependencies:
-      '@near-js/crypto': 2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/crypto': 2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
       '@near-js/types': 2.3.2
       '@near-js/utils': 2.3.2(@near-js/types@2.3.2)
       '@noble/hashes': 1.7.1
@@ -1671,28 +1704,28 @@ snapshots:
 
   '@types/cacheable-request@6.0.3':
     dependencies:
-      '@types/http-cache-semantics': 4.0.4
+      '@types/http-cache-semantics': 4.2.0
       '@types/keyv': 3.1.4
-      '@types/node': 20.19.18
+      '@types/node': 20.19.39
       '@types/responselike': 1.0.3
 
   '@types/connect@3.4.38':
     dependencies:
-      '@types/node': 20.19.18
+      '@types/node': 20.19.39
 
-  '@types/http-cache-semantics@4.0.4': {}
+  '@types/http-cache-semantics@4.2.0': {}
 
   '@types/json-schema@7.0.15': {}
 
   '@types/keyv@3.1.4':
     dependencies:
-      '@types/node': 20.19.18
+      '@types/node': 20.19.39
 
   '@types/long@4.0.2': {}
 
   '@types/node@12.20.55': {}
 
-  '@types/node@20.19.18':
+  '@types/node@20.19.39':
     dependencies:
       undici-types: 6.21.0
 
@@ -1702,17 +1735,17 @@ snapshots:
 
   '@types/responselike@1.0.3':
     dependencies:
-      '@types/node': 20.19.18
+      '@types/node': 20.19.39
 
   '@types/uuid@8.3.4': {}
 
   '@types/ws@7.4.7':
     dependencies:
-      '@types/node': 20.19.18
+      '@types/node': 20.19.39
 
   '@types/ws@8.18.1':
     dependencies:
-      '@types/node': 20.19.18
+      '@types/node': 20.19.39
 
   '@xrplf/isomorphic@1.0.1(bufferutil@4.0.9)(utf-8-validate@5.0.10)':
     dependencies:
@@ -1743,11 +1776,11 @@ snapshots:
 
   asynckit@0.4.0: {}
 
-  axios@1.12.2:
+  axios@1.14.0:
     dependencies:
       follow-redirects: 1.15.11
-      form-data: 4.0.4
-      proxy-from-env: 1.1.0
+      form-data: 4.0.5
+      proxy-from-env: 2.1.0
     transitivePeerDependencies:
       - debug
 
@@ -1842,7 +1875,7 @@ snapshots:
     dependencies:
       '@chain-registry/types': 0.50.220
 
-  chainsig.js@1.1.13(@near-js/tokens@2.3.2)(bufferutil@4.0.9)(got@11.8.6)(typescript@5.9.3)(utf-8-validate@5.0.10):
+  chainsig.js@1.1.13(@near-js/tokens@2.5.1)(bufferutil@4.0.9)(got@11.8.6)(typescript@5.9.3)(utf-8-validate@5.0.10):
     dependencies:
       '@aptos-labs/ts-sdk': 2.0.1(got@11.8.6)
       '@cosmjs/amino': 0.32.4
@@ -1852,12 +1885,12 @@ snapshots:
       '@cosmjs/proto-signing': 0.32.4
       '@cosmjs/stargate': 0.32.4(bufferutil@4.0.9)(utf-8-validate@5.0.10)
       '@mysten/sui': 1.38.0(typescript@5.9.3)
-      '@near-js/accounts': 2.3.2(5b629e5c81d144bd1362f15fe26dce6f)
-      '@near-js/crypto': 2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
-      '@near-js/keystores': 2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)
-      '@near-js/providers': 2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/transactions@2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
-      '@near-js/signers': 2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/keystores@2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2))(@near-js/transactions@2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))
-      '@near-js/transactions': 2.3.2(@near-js/crypto@2.3.2(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/accounts': 2.5.1(9206ae991e58888da074315bc8093376)
+      '@near-js/crypto': 2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/keystores': 2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)
+      '@near-js/providers': 2.5.1(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/transactions@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
+      '@near-js/signers': 2.5.1(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/keystores@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2))(@near-js/transactions@2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))
+      '@near-js/transactions': 2.3.2(@near-js/crypto@2.5.1(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2)))(@near-js/types@2.3.2)(@near-js/utils@2.3.2(@near-js/types@2.3.2))
       '@near-js/types': 2.3.2
       '@near-js/utils': 2.3.2(@near-js/types@2.3.2)
       '@noble/hashes': 1.8.0
@@ -2025,7 +2058,7 @@ snapshots:
 
   eventemitter3@5.0.1: {}
 
-  exponential-backoff@3.1.2: {}
+  exponential-backoff@3.1.3: {}
 
   eyes@0.1.8: {}
 
@@ -2033,7 +2066,7 @@ snapshots:
 
   follow-redirects@1.15.11: {}
 
-  form-data@4.0.4:
+  form-data@4.0.5:
     dependencies:
       asynckit: 0.4.0
       combined-stream: 1.0.8
@@ -2080,7 +2113,7 @@ snapshots:
 
   get-stream@5.2.0:
     dependencies:
-      pump: 3.0.3
+      pump: 3.0.4
 
   get-tsconfig@4.10.1:
     dependencies:
@@ -2314,21 +2347,17 @@ snapshots:
       '@protobufjs/pool': 1.1.0
       '@protobufjs/utf8': 1.1.0
       '@types/long': 4.0.2
-      '@types/node': 20.19.18
+      '@types/node': 20.19.39
       long: 4.0.0
 
-  proxy-from-env@1.1.0: {}
+  proxy-from-env@2.1.0: {}
 
-  pump@3.0.3:
+  pump@3.0.4:
     dependencies:
       end-of-stream: 1.4.5
       once: 1.4.0
 
   quick-lru@5.1.1: {}
-
-  randombytes@2.1.0:
-    dependencies:
-      safe-buffer: 5.2.1
 
   readonly-date@1.0.0: {}
 
