@@ -12,7 +12,7 @@
     "docs:serve": "node server.js"
   },
   "dependencies": {
-    "axios": "^1.12.2",
+    "axios": "^1.15.0",
     "bcryptjs": "^3.0.2",
     "cors": "^2.8.5",
     "dotenv": "^17.2.2",
@@ -20,15 +20,15 @@
     "express-session": "^1.17.3",
     "helmet": "^7.2.0",
     "joi": "^17.13.3",
-    "node-cron": "^3.0.3",
-    "nodemailer": "^7.0.6",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^8.0.5",
     "passport": "^0.6.0",
     "passport-discord": "^0.1.4",
     "qrcode": "^1.5.4",
     "sqlite3": "^5.1.7",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
-    "uuid": "^9.0.1",
+    "uuid": "^14.0.0",
     "ws": "^8.18.3"
   },
   "devDependencies": {
