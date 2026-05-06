@@ -13,7 +13,7 @@ description = "Censorship Resistant Broadcasting"
 
 [workspace.dependencies]
 # Async runtime and utilities
-tokio = { version = "1.0", features = ["full"] }
+tokio = { version = "1.50", features = ["full"] }
 tokio-tungstenite = "0.20"
 futures = "0.3"
 
